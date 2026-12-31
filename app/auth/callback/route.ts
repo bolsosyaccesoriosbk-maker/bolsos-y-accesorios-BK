@@ -1,0 +1,2 @@
+import {NextResponse} from 'next/server';import {session,configured} from '@/lib/db';
+export async function GET(r:Request){const u=new URL(r.url),code=u.searchParams.get('code');if(code&&configured()){const auth=await session();const {error}=await auth.auth.exchangeCodeForSession(code);if(!error)return NextResponse.redirect(new URL('/auth/recovery',u.origin))}return NextResponse.redirect(new URL('/login',u.origin))}
